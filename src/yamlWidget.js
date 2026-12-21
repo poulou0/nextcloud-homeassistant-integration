@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
 					} else if (entry.entity.startsWith('script')) {
 						handler = `<input type="button" data-entity-id="${entry.entity}" value="RUN">`
 					}
-					el.innerHTML += `<div class="entity-line entity"><div><p title="${name}">${name}</p></div><div>${handler}</div></div>`
+					el.innerHTML += `<div class="entity-line entity"><div><p data-init-name="${entry.name ?? ''}" title="${name}">${name}</p></div><div>${handler}</div></div>`
 				}
 			})
 		} catch (e) {
