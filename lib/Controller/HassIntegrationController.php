@@ -2,20 +2,18 @@
 
 namespace OCA\HassIntegration\Controller;
 
-use OCA\HassIntegration\Service\HassIntegrationService;
 use OCA\HassIntegration\AppInfo\Application;
+use OCA\HassIntegration\Service\HassIntegrationService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\DataResponse;
-use OCP\IRequest;
 use OCP\IConfig;
+use OCP\IRequest;
 
-class HassIntegrationController extends Controller
-{
+class HassIntegrationController extends Controller {
 	private IConfig $config;
 	private $hassIntegrationService;
 
-	public function __construct(IConfig $config, string $appName, IRequest $request, HassIntegrationService $hassIntegrationService)
-	{
+	public function __construct(IConfig $config, string $appName, IRequest $request, HassIntegrationService $hassIntegrationService) {
 		parent::__construct($appName, $request);
 		$this->config = $config;
 		$this->hassIntegrationService = $hassIntegrationService;
@@ -27,11 +25,10 @@ class HassIntegrationController extends Controller
 	 *
 	 * @return DataResponse
 	 */
-	public function templatePost()
-	{
+	public function templatePost() {
 		$template = $this->config->getAppValue(Application::APP_ID, 'template_widget', '');
 		return new DataResponse($this->hassIntegrationService->post('/template', [
-			"template" => $template
+			'template' => $template,
 		]));
 	}
 
@@ -41,12 +38,11 @@ class HassIntegrationController extends Controller
 	 *
 	 * @return DataResponse
 	 */
-	public function togglePost()
-	{
-		$entityId = $this->request->getParam("entity_id");
+	public function togglePost() {
+		$entityId = $this->request->getParam('entity_id');
 		$pathPart = str_contains($entityId, 'switch') ? 'switch' : 'light';
 		return new DataResponse($this->hassIntegrationService->post("/services/{$pathPart}/toggle", [
-			"entity_id" => $entityId
+			'entity_id' => $entityId,
 		]));
 	}
 
@@ -56,10 +52,9 @@ class HassIntegrationController extends Controller
 	 *
 	 * @return DataResponse
 	 */
-	public function runScriptPost()
-	{
-		$entityId = $this->request->getParam("entity_id");
-		$scriptName = str_replace("script.", "", $entityId);
+	public function runScriptPost() {
+		$entityId = $this->request->getParam('entity_id');
+		$scriptName = str_replace('script.', '', $entityId);
 		return new DataResponse($this->hassIntegrationService->post("/services/script/{$scriptName}", []));
 	}
 }

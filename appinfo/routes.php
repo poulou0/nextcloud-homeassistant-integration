@@ -1,7 +1,6 @@
 <?php
+
 declare(strict_types=1);
-// SPDX-FileCopyrightText: Poulou <poulou.0@gmail.com>
-// SPDX-License-Identifier: AGPL-3.0-or-later
 
 /**
  * Create your routes in here. The name is the lowercase name of the controller

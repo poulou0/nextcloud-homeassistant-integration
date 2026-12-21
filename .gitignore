@@ -11,3 +11,6 @@ js/*hot-update.*
 js/*.js
 js/*.map
 js/*.txt
+# PHP CS Fixer configuration
+/.php-cs-fixer.cache
+/.php-cs-fixer.php

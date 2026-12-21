@@ -1,12 +1,14 @@
-import { showSuccess, showError } from '@nextcloud/dialogs'
-import { generateOcsUrl } from '@nextcloud/router'
 import axios from '@nextcloud/axios'
+import { showError, showSuccess } from '@nextcloud/dialogs/toast'
 import { confirmPassword } from '@nextcloud/password-confirmation'
-import '@nextcloud/dialogs/style.css'
+import { generateOcsUrl } from '@nextcloud/router'
+
 import '@nextcloud/password-confirmation/style.css'
 
 document.addEventListener('DOMContentLoaded', function() {
-	const inputHandler = function(evt) { saveSetting(this.id, this.value) }
+	const inputHandler = function() {
+		saveSetting(this.id, this.value)
+	}
 	document.querySelector('#base_url').addEventListener('change', inputHandler)
 	document.querySelector('#long_lived_access_token').addEventListener('change', inputHandler)
 	document.querySelector('#template_widget_title').addEventListener('change', inputHandler)
@@ -28,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function() {
  * @param {string} value The value to be set.
  * @return {void}
  */
-const saveSetting = async (key, value) => {
+async function saveSetting(key, value) {
 	try {
 		await confirmPassword()
 		const url = generateOcsUrl(`/apps/provisioning_api/api/v1/config/apps/integration_homeassistant/${key}`)
@@ -36,6 +38,7 @@ const saveSetting = async (key, value) => {
 		showSuccess(`Saved '${key}'!`)
 	} catch (er) {
 		showError(`Error while saving '${key}'`)
+		showError(String(er))
 	}
 }
 
@@ -44,16 +47,20 @@ const saveSetting = async (key, value) => {
  *
  * @return {void}
  */
-const setupTabs = () => {
+function setupTabs() {
 	const tablinks = document.querySelectorAll('.tablinks')
 	const tabcontent = document.querySelectorAll('.tabcontent')
 	const openTab = (evt, tabId) => {
 		tablinks.forEach((link) => link.classList.remove('active'))
-		tabcontent.forEach((content) => { content.style.display = 'none' })
+		tabcontent.forEach((content) => {
+			content.style.display = 'none'
+		})
 		document.querySelector(`#${tabId}`).style.display = 'block'
 		evt.currentTarget.classList.add('active')
 	}
 	for (let i = 0; i < tablinks.length; i++) {
-		tablinks[i].addEventListener('click', function(e) { openTab(e, tablinks[i].dataset.target) }, false)
+		tablinks[i].addEventListener('click', function(e) {
+			openTab(e, tablinks[i].dataset.target)
+		}, false)
 	}
 }

@@ -1,6 +1,6 @@
 <?php
-/** @var $l \OCP\IL10N */
-/** @var $_ array */
+/** @var \OCP\IL10N $l */
+/** @var array $_ */
 
 use OCA\HassIntegration\AppInfo\Application;
 
@@ -64,7 +64,7 @@ style(Application::APP_ID, 'admin-settings');
 			<div>
 				<label class="inline"
 					for="yaml_widget_websockets_enabled"><?php p($l->t('YAML widget WebSockets enabled')); ?>:</label>
-				<input type="checkbox" id="yaml_widget_websockets_enabled" <?php p($_['yaml_widget_websockets_enabled'] === "true" ? "checked" : "") ?> />
+				<input type="checkbox" id="yaml_widget_websockets_enabled" <?php p($_['yaml_widget_websockets_enabled'] === 'true' ? 'checked' : '') ?> />
 			</div>
 			<label for="template_widget">Template widget body:</label>
 			<textarea id="yaml_widget" placeholder="Add your entites widget YAML here.."

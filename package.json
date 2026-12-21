@@ -1,7 +1,7 @@
 {
   "name": "integration_homeassistant",
   "description": "A dashboard widget for a home-assistant instance",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "author": "Poulou <poulou.0@gmail.com>",
   "contributors": [],
   "bugs": {
@@ -21,39 +21,41 @@
   },
   "dependencies": {
     "@nextcloud/axios": "^2.3.0",
-    "@nextcloud/dialogs": "^6.2.0",
-    "@nextcloud/initial-state": "^2.0.0",
-    "@nextcloud/password-confirmation": "^5.0.1",
+    "@nextcloud/dialogs": "^8.0.0",
+    "@nextcloud/initial-state": "^3.0.0",
+    "@nextcloud/password-confirmation": "^6.2.1",
     "@nextcloud/router": "^3.0.1",
     "home-assistant-js-websocket": "^9.3.0",
-    "yaml": "^2.4.2"
+    "yaml": "^2.9.1"
   },
   "browserslist": [
     "extends @nextcloud/browserslist-config"
   ],
   "engines": {
-    "node": "^16.0.0",
-    "npm": "^7.0.0 || ^8.0.0"
+    "node": "^24.0.0",
+    "npm": "^12.0.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.21.4",
-    "@nextcloud/babel-config": "^1.0.0",
+    "@babel/core": "^7.29.21",
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^10.0.1",
     "@nextcloud/browserslist-config": "^3.0.0",
-    "@nextcloud/eslint-config": "^8.2.1",
-    "@nextcloud/eslint-plugin": "^2.0.0",
+    "@nextcloud/eslint-config": "^9.1.0",
     "@nextcloud/stylelint-config": "^3.0.1",
-    "@nextcloud/webpack-vue-config": "^5.5.1",
-    "babel-loader": "^9.2.1",
-    "eslint": "^8.57.1",
-    "eslint-plugin-import": "^2.27.5",
-    "eslint-plugin-jsdoc": "^46.10.1",
-    "eslint-plugin-n": "^16.6.0",
-    "eslint-plugin-vue": "^9.11.0",
-    "eslint-webpack-plugin": "^4.0.1",
+    "@nextcloud/webpack-vue-config": "^7.1.0",
+    "diagnostics-webpack-plugin": "^1.1.4",
+    "eslint": "^10.17.0",
+    "install": "^0.13.0",
+    "npm": "^12.2.3",
     "stylelint": "^17.11.1",
-    "stylelint-webpack-plugin": "^5.0.1",
-    "vue-loader": "^15.11.1",
+    "terser-webpack-plugin": "^5.6.1",
     "webpack": "^5.79.0",
-    "webpack-cli": "^5.0.1"
+    "webpack-cli": "^6.0.1"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "core-js@3.52.0": true,
+    "unrs-resolver@1.11.1": true,
+    "@nextcloud/webpack-vue-config@7.1.0": true
   }
 }
