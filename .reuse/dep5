@@ -3,7 +3,7 @@ Upstream-Name: Hass Integration
 Upstream-Contact: Poulou <poulou.0@gmail.com>
 Source: https://github.com/nextcloud/profiler
 
-Files: package-lock.json package.json composer.json composer.lock lib/*/* css/* js/* src/* templates/* img/*
+Files: package*.json composer.* *.config.js .php-cs-fixer.dist.php appinfo/* lib/*/* css/* js/* src/* templates/* img/*
 Copyright: Poulou <poulou.0@gmail.com>
 License: AGPL-3.0-or-later
 
