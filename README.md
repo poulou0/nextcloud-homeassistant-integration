@@ -1,8 +1,3 @@
-<!--
-SPDX-FileCopyrightText: Poulou <poulou.0@gmail.com>
-SPDX-License-Identifier: CC0-1.0
--->
-
 ![Home Assistant Integration, dasboard widget screenshot](img/screenshot2.jpg)
 
 # Home Assistant Integration
@@ -14,8 +9,13 @@ Home assistant widgets for your nextcloud dashboard.
 
 ## Development environment
 
+### Requirements
+`git` and `docker` are the 2 prerequisites.
+
+To submit to the appstore `tar` and `openssl` are needed, plus the app's private key should be on `~/.nextcloud/certificates/integration_homeassistant.key`
+
 ### Nextcloud dev
-> https://github.com/juliushaertl/nextcloud-docker-dev#simple-master-setup
+Following https://github.com/juliushaertl/nextcloud-docker-dev#simple-master-setup
 ```shell
 cd ~/Projects
 git clone https://github.com/juliushaertl/nextcloud-docker-dev
@@ -23,27 +23,43 @@ cd nextcloud-docker-dev
 ./bootstrap.sh
 docker compose up nextcloud
 ```
-go to `http://nextcloud.local` (`admin:admin` for credentials)
+Go to `http://nextcloud.local` (`admin:admin` for credentials)
 ### App dev
-
-```shell
-sudo apt install php php-xml php-curl composer
-```
 ```shell
 cd ~/Projects/nextcloud-docker-dev
 git clone git@github.com:poulou0/nextcloud-homeassistant-integration.git workspace/server/apps-extra/integration_homeassistant/
 cd workspace/server/apps-extra/integration_homeassistant/
-npm install
-make
-npm run watch
+docker run --rm -it -v "$(pwd)":/app -w /app composer:latest install --prefer-dist
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$(pwd):/app" -w /app node:24-alpine npm install
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$(pwd):/app" -w /app node:24-alpine npm run watch
 ```
+#### Maintenance commands that run on github actions
+```shell
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$(pwd):/app" -w /app node:24-alpine npm run stylelint
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$(pwd):/app" -w /app node:24-alpine npm run stylelint:fix
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$(pwd):/app" -w /app node:24-alpine npm run lint
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$(pwd):/app" -w /app node:24-alpine npm run lint:fix
 
+docker run --rm -it -v "$(pwd)":/app -w /app composer:latest run-script lint
+docker run --rm -it -v "$(pwd)":/app -w /app composer:latest run-script cs:check
+docker run --rm -it -v "$(pwd)":/app -w /app composer:latest run-script cs:fix
+
+docker run --rm -it -v "$(pwd)":/app -w /app php:8.3-cli make test
+```
+#### Tips
+During development, instead of running a new container every time for npm, I like to connect to one and run everything from there
+```shell
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$(pwd):/app" -w /app node:24-alpine /bin/sh
+```
 ## Publish to App Store
 
 First get an account for the [App Store](http://apps.nextcloud.com/) then run:
 
-    make && make appstore
-
+```shell
+rm -rf js/ && \
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$(pwd):/app" -w /app node:24-alpine npm run build && \
+make appstore
+```
 The archive is located in build/artifacts/appstore and can then be uploaded to the App Store.
 
 Post it here according to the instructions: https://apps.nextcloud.com/developer/apps/releases/new

@@ -19,6 +19,13 @@
     "stylelint": "stylelint css/*.css css/*.scss src/**/*.scss src/**/*.vue",
     "stylelint:fix": "stylelint css/*.css css/*.scss src/**/*.scss src/**/*.vue --fix"
   },
+  "browserslist": [
+    "extends @nextcloud/browserslist-config"
+  ],
+  "engines": {
+    "node": "^24.0.0",
+    "npm": "^11.0.0 || ^12.0.0"
+  },
   "dependencies": {
     "@nextcloud/axios": "^2.3.0",
     "@nextcloud/dialogs": "^8.0.0",
@@ -28,26 +35,15 @@
     "home-assistant-js-websocket": "^9.3.0",
     "yaml": "^2.9.1"
   },
-  "browserslist": [
-    "extends @nextcloud/browserslist-config"
-  ],
-  "engines": {
-    "node": "^24.0.0",
-    "npm": "^12.0.0"
-  },
   "devDependencies": {
-    "@babel/core": "^7.29.21",
-    "@eslint/eslintrc": "^3.3.7",
-    "@eslint/js": "^10.0.1",
     "@nextcloud/browserslist-config": "^3.0.0",
     "@nextcloud/eslint-config": "^9.1.0",
     "@nextcloud/stylelint-config": "^3.0.1",
     "@nextcloud/webpack-vue-config": "^7.1.0",
     "diagnostics-webpack-plugin": "^1.1.4",
     "eslint": "^10.17.0",
-    "install": "^0.13.0",
-    "npm": "^12.2.3",
     "stylelint": "^17.11.1",
+    "stylelint-config-html": "^1.1.0",
     "terser-webpack-plugin": "^5.6.1",
     "webpack": "^5.79.0",
     "webpack-cli": "^6.0.1"
@@ -55,7 +51,6 @@
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
     "core-js@3.52.0": true,
-    "unrs-resolver@1.11.1": true,
     "@nextcloud/webpack-vue-config@7.1.0": true
   }
 }
