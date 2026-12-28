@@ -44,7 +44,7 @@ docker run --rm -it -v "$(pwd)":/app -w /app composer:latest run-script lint
 docker run --rm -it -v "$(pwd)":/app -w /app composer:latest run-script cs:check
 docker run --rm -it -v "$(pwd)":/app -w /app composer:latest run-script cs:fix
 
-docker run --rm -it -v "$(pwd)":/app -w /app php:8.3-cli make test
+docker run --rm -it -v "$(pwd)":/app -w /app php:8.5-cli make test
 ```
 #### Tips
 During development, instead of running a new container every time for npm, I like to connect to one and run everything from there
@@ -56,7 +56,8 @@ docker run --rm -it -u "$(id -u):$(id -g)" -v "$(pwd):/app" -w /app node:24-alpi
 First get an account for the [App Store](http://apps.nextcloud.com/) then run:
 
 ```shell
-rm -rf js/ && \
+rm -rf js/ node_modules/ && \
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$(pwd):/app" -w /app node:24-alpine npm install && \
 docker run --rm -it -u "$(id -u):$(id -g)" -v "$(pwd):/app" -w /app node:24-alpine npm run build && \
 make appstore
 ```
